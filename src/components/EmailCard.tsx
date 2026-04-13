@@ -1,5 +1,5 @@
 import React from "react";
-import { useUserContext } from "../context/UserContext";
+import { useUserContext } from "../context/useUserContext";
 import CardLabel from "./CardLabel";
 
 const EmailCard: React.FC = () => {

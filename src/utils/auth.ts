@@ -12,16 +12,28 @@ export const getUser = (): User | null => {
 
 export const removeUser = () => {
   localStorage.removeItem("user");
+  localStorage.removeItem("userId");
+};
+
+const createUserId = () => {
+  return `user-${crypto.randomUUID()}`;
 };
 
 export const useAuth = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [currentUser, setCurrentUser] = useState<User | null>(() => getUser());
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => getUser() !== null);
 
   const handleLogin = (username: string, email: string) => {
-    const user: User = { username, email };
+    const user: User = {
+      id: createUserId(),
+      username,
+      email,
+      lastLogin: new Date().toISOString(),
+    };
     setCurrentUser(user);
     setIsLoggedIn(true);
+    localStorage.setItem("userId", user.id);
+    return user;
   };
 
   const handleLogout = () => {
@@ -30,14 +42,13 @@ export const useAuth = () => {
     removeUser();
   };
 
-  // check session on first load
   useEffect(() => {
-    const user = getUser();
-    if (user) {
-      setCurrentUser(user);
-      setIsLoggedIn(true);
+    if (currentUser) {
+      localStorage.setItem("userId", currentUser.id);
+    } else {
+      localStorage.removeItem("userId");
     }
-  }, []);
+  }, [currentUser]);
 
   // save session
   useEffect(() => {

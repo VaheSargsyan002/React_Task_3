@@ -1,5 +1,5 @@
 import React from "react";
-import { useUserContext } from "../context/UserContext";
+import { useUserContext } from "../context/useUserContext";
 
 const DashboardHeader: React.FC = () => {
   const context = useUserContext();

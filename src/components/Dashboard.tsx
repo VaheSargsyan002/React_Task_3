@@ -1,15 +1,24 @@
 import React from "react";
-import { useUserContext } from "../context/UserContext";
+import { Navigate, useParams } from "react-router-dom";
+import { useUserContext } from "../context/useUserContext";
 import DashboardHeader from "./DashboardHeader";
 import CardsWrapper from "./CardsWrapper";
 import ActivitiesWrapper from "./ActivitiesWrapper";
+import NotFound from "./NotFound";
 
 const Dashboard: React.FC = () => {
   const context = useUserContext();
+  const { id } = useParams();
 
-  const { isLoggedIn } = context;
+  const { isLoggedIn, currentUser } = context;
 
-  if (!isLoggedIn) return null;
+  if (!isLoggedIn || !currentUser) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (id !== currentUser.id) {
+    return <NotFound />;
+  }
 
   return (
     <main className="dashboard">

@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { useUserContext } from "../context/UserContext";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useUserContext } from "../context/useUserContext";
 import FormInput from "./FormInput";
 
 const LoginForm: React.FC = () => {
   const context = useUserContext();
+  const navigate = useNavigate();
 
-  const { handleLogin, isLoggedIn } = context;
+  const { handleLogin, isLoggedIn, currentUser } = context;
 
   const [username, setUsername] = useState<string>("");
   const [email, setEmail] = useState<string>("");
@@ -13,11 +15,14 @@ const LoginForm: React.FC = () => {
   const submitHandler = (e: React.FormEvent) => {
     e.preventDefault();
     if (username.trim() && email.trim()) {
-      handleLogin(username, email);
+      const user = handleLogin(username, email);
+      navigate(`/user/${user.id}`);
     }
   };
 
-  if (isLoggedIn) return null;
+  if (isLoggedIn && currentUser) {
+    return <Navigate to={`/user/${currentUser.id}`} replace />;
+  }
 
   return (
     <div className="login-container">

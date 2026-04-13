@@ -1,16 +1,13 @@
 import React from "react";
+import { RouterProvider } from "react-router-dom";
 import { ProfileContextProvider } from "./context/UserContext";
-import Header from "./components/Header";
-import LoginForm from "./components/LoginForm";
-import Dashboard from "./components/Dashboard";
+import { router } from "./router";
 import "./App.css";
 
 const App: React.FC = () => {
   return (
     <ProfileContextProvider>
-      <Header />
-      <Dashboard />
-      <LoginForm />
+      <RouterProvider router={router} />
     </ProfileContextProvider>
   );
 };

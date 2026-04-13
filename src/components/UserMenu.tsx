@@ -21,7 +21,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
             <strong>{currentUser?.username}</strong>
           </div>
           <button className="logout-btn" onClick={onLogout}>
-            ➜] Logout
+            Logout
           </button>
         </>
       ) : (

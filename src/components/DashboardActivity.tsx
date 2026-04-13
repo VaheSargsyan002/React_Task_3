@@ -1,5 +1,5 @@
 import React from "react";
-import { useUserContext } from "../context/UserContext";
+import { useUserContext } from "../context/useUserContext";
 import ActivityItem from "./ActivityItem";
 
 const DashboardActivity: React.FC = () => {
